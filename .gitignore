@@ -1,0 +1,19 @@
+# Yerel arama indeksi (otomatik yeniden üretilir)
+.beyin-index/
+
+# Obsidian kişisel çalışma alanı ve geçici dosyalar
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Hassas dosyalar ve ortam değişkenleri
+.env
+.env.*
+*.secret
+*.key
+
+# Python ve işletim sistemi geçici dosyaları
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
