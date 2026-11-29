@@ -65,6 +65,23 @@ Arka planda 4 hazır skill (`ingest`, `proje-takip`, `bakim`, `arama-yardimci`) 
 
 ---
 
+## Otomatik Günlük GitHub Yedeği (Her Akşam 21:00)
+
+Notlarının her gün otomatik olarak kendi **Private** GitHub repona yedeklenmesi için 2 kolay yol var:
+
+1. **Windows — Her Akşam 21:00 Otomatik Push *(Önerilen)*:**
+   PowerShell'de şu tek komutu çalıştır *(bilgisayar 21:00'de kapalıysa ilk açılışta otomatik yedekler)*:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts/gunluk-yedek-kur.ps1
+   ```
+   *(Arka planda `scripts/yedekle-github.ps1` çalışır; değişiklik varsa tarihli commit atıp `git push` yapar.)*
+2. **Obsidian İçinden *(Kodsuz — Windows & Mac)*:**
+   Obsidian → **Settings → Community Plugins → Obsidian Git** eklentisini kurup otomatik yedeklemeyi açabilirsin.
+3. **Antigravity'ye Söyle:**
+   Sohbete *"Her akşam 21:00'de GitHub'a otomatik yedeklemeyi kur"* demen yeterli.
+
+---
+
 ## Güvenlik Kuralı
 - Kişisel kopyanı GitHub'da mutlaka **Private** tut.
 - Şifre, API key, IBAN, kimlik/pasaport numarası gibi hassas verileri düz metin notlara yazma; `[IBAN]`, `[KIMLIK]` gibi yer tutucular kullan.

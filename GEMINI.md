@@ -7,6 +7,7 @@ Kullanıcı **"bunu nasıl kullanacağım"**, **"bana kurdur"**, **"sıfırdan b
 1. Sistemi 3 cümleyle sade şekilde anlat (Obsidian = vitrin/okuma, Antigravity = düzenleyici asistan).
 2. Obsidian kurulu değilse [obsidian.md](https://obsidian.md/) adresinden kurup bu klasörü **"Open folder as vault"** ile açmasını yönlendir; isterse `README.md` içindeki Avenox başlangıç videolarını hatırlat.
 3. Kullanıcıyı tanımak için 5 kısa soru sor (ad/hitap, odaklandığı 1–3 ana alan, çalışma temposu, iletişim tonu tercihi, ilk açmak istediği proje) ve cevaplarla `00-profil/ben.md` ile ilk `10-projeler/<proje>/MASTER.md` dosyasını oluştur.
+4. Son olarak her akşam **21:00'de otomatik GitHub yedeklemesi** kurmak isteyip istemediğini sor (`scripts/gunluk-yedek-kur.ps1` veya Obsidian Git eklentisi).
 
 ## Klasör Yapısı (PARA)
 - `00-profil/` → Kişisel tercihler (`ben.md`) ve günlük devir panosu (`son-oturum.md`)
