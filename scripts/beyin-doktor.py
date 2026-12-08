@@ -109,14 +109,19 @@ def check_bloat() -> list[str]:
             if lines > max_lines:
                 warnings.append(f"  - {path.relative_to(VAULT_ROOT).as_posix()}: {lines} satir (sinir: {max_lines})")
 
-    skills_dir = VAULT_ROOT / ".agents" / "skills"
+    skills_dirs = [VAULT_ROOT / ".claude" / "skills", VAULT_ROOT / ".agents" / "skills"]
     skill_count = 0
-    if skills_dir.exists():
-        for skill_md in skills_dir.glob("*/SKILL.md"):
-            skill_count += 1
-            lines = len(skill_md.read_text(encoding="utf-8", errors="replace").splitlines())
-            if lines > 60:
-                warnings.append(f"  - {skill_md.relative_to(VAULT_ROOT).as_posix()}: {lines} satir (sinir: 60)")
+    seen_skills = set()
+    for skills_dir in skills_dirs:
+        if skills_dir.exists():
+            for skill_md in skills_dir.glob("*/SKILL.md"):
+                skill_name = skill_md.parent.name
+                if skill_name not in seen_skills:
+                    seen_skills.add(skill_name)
+                    skill_count += 1
+                lines = len(skill_md.read_text(encoding="utf-8", errors="replace").splitlines())
+                if lines > 60:
+                    warnings.append(f"  - {skill_md.relative_to(VAULT_ROOT).as_posix()}: {lines} satir (sinir: 60)")
 
     if not warnings:
         return [f"[OK] Cekirdek dosyalar ve {skill_count} skill sade durumda."]
@@ -138,12 +143,39 @@ def check_index() -> list[str]:
         return [f"[HATA] SQLite indeks okunamadi: {exc}"]
 
 
+def check_secrets() -> list[str]:
+    """Markdown dosyalarında olası IBAN veya API anahtarı sızıntısını tarar."""
+    patterns = [
+        ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{12,30}\b")),
+        ("API-Key", re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|AIza[0-9A-Za-z_-]{35})\b")),
+    ]
+    hits = []
+    for root, dirs, files in os.walk(VAULT_ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and d != "ham-belgeler"]
+        for f in files:
+            if not f.endswith(".md"):
+                continue
+            p = Path(root) / f
+            try:
+                text = p.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            for label, rx in patterns:
+                if rx.search(text):
+                    rel = p.relative_to(VAULT_ROOT).as_posix()
+                    hits.append(f"  - [{label}] {rel}")
+    if not hits:
+        return ["[OK] Hassas veri (IBAN / API key) sizintisi bulunamadi."]
+    return [f"[UYARI] {len(hits)} dosyada olasi hassas veri tespit edildi:"] + hits[:10]
+
+
 def main() -> None:
     now = datetime.now().strftime("%d/%m/%Y %H:%M")
     print(f"=== Beyin Doktoru ({now}) ===\n")
     sections = [
         check_inbox(),
         check_bloat(),
+        check_secrets(),
         check_index(),
         check_date_filenames(),
         check_wikilinks(),

@@ -1,39 +1,31 @@
-# İkinci Beyin — Antigravity & Obsidian Starter Şablonu
+# İkinci Beyin — Claude Code Starter Şablonu
 
-Kişisel bilgi tabanı, proje takibi ve unutmayan yapay zekâ asistanı için sıfırdan kuruluma hazır, sade **PARA + Obsidian + Antigravity** şablonu.
+İş projeleri, toplantı notları, müşteri/operasyon takibi ve unutmayan yapay zekâ asistanı için sıfırdan kuruluma hazır **PARA + Claude Code** (opsiyonel **Obsidian**) bilgi tabanı şablonu.
 
 > **Neden bu şablon?**  
-> Yapay zekâ her yeni sohbette sizi sıfırdan tanımak zorunda kalmasın diye: **Obsidian** sizin okuma/görselleştirme arayüzünüz, **Antigravity** (veya Claude Code) ise notları düzenleyen, arayan ve projeleri takip eden çalışma motorunuzdur.
+> Claude Code her yeni oturumda seni ve işini baştan tanımak zorunda kalmasın diye: Tüm bağlam, aktif projeler ve günlük devir panosu sade Markdown dosyalarında yaşar. **Claude Code** bu klasörü doğrudan okur, günceller, arar ve takip eder; istersen **Obsidian** ile görsel arayüzden de okuyabilirsin.
 
 ---
 
-## 5 Dakikada Kurulum (Sıfırdan Başlayanlar İçin)
+## 3 Dakikada Kurulum (Claude Code ile)
 
-### 1. Bu Şablonu Kendi Hesabına Kopyala
-1. Sağ üstten **"Use this template" → "Create a new repository"** butonuna tıkla.
-2. Repo ayarını mutlaka **Private (Özel)** seç *(kendi notların sadece sende kalsın)*.
-3. Repoyu bilgisayarına indir (`git clone <repo-linki>` veya **GitHub Desktop** / **Download ZIP**).
+### Seçenek A — En Hızlı Yol (Claude Code'a Direkt Ver)
+1. Bu repoyu kendi GitHub hesabında **"Use this template" → "Create a new repository"** ile **Private (Özel)** olarak kopyala *(notların sadece sende kalsın)* veya doğrudan indir:
+   ```bash
+   git clone <kendi-repo-linkin> ikinci-beynim
+   cd ikinci-beynim
+   claude
+   ```
+2. Claude Code açıldığında şu tek komutu yaz (veya `/kurulum` çalıştır):
+   > **`/kurulum`**  
+   > *(veya düz Türkçe: "Bu benim yeni İkinci Beyin klasörüm. Bana 5 kısa soru sor, işime ve çalışma tarzıma göre sistemi kur ve ilk projemi oluştur.")*
 
-### 2. Obsidian'ı Kur ve Klasörü Aç
-1. [Obsidian](https://obsidian.md/) uygulamasını indirip kur (ücretsiz).
-2. Açılışta **"Open folder as vault"** (Klasörü kasa olarak aç) seçeneğini seçip indirdiğin bu klasörü göster.
+Claude Code `CLAUDE.md` yönergesini otomatik okur, sana 5 kısa soru sorar ve tüm yapıyı (`00-profil/ben.md`, `00-profil/son-oturum.md`, ilk projelerin ve gerekirse işine özel ek skiller) birkaç dakikada senin için ayarlar.
 
-### 3. Antigravity'yi Aç ve İlk Komutu Ver
-1. **Google Antigravity** uygulamasında bu klasörü (workspace olarak) aç.
-2. Sohbete şu cümleyi yapıştır:
-   > **"Bu benim yeni İkinci Beyin klasörüm. Bana sistemi kısaca anlat, beni tanımak için 5 kısa soru sor, cevaplarımla `00-profil/ben.md` dosyamı doldur ve ilk aktif projemi oluştur."**
-
-Bundan sonra sistem kendi kendini yönetmeye başlar.
-
----
-
-## Başlangıç Videoları (Tavsiye)
-
-Bu yaklaşımın mantığını ("unutmayan yapay zekâ", Obsidian + AI çalışma düzeni) sıfırdan görmek için **Avenox** YouTube kanalındaki şu videolara göz atabilirsin:
-- *"Bu Yapay Zeka 130 Gündür Kendi Hafızasını Kendisi Yazıyor (Claude + Obsidian)"*
-- *"Claude'a Kendimi Bir Daha Baştan Anlatmıyorum (Obsidian + Claude Code)"*
-- Arama linki: [YouTube — Avenox İkinci Beyin Videoları](https://www.youtube.com/results?search_query=Avenox+ikinci+beyin+Obsidian)
-- Orijinal ilham kaynağı: [avenox.io/beyin.md](https://avenox.io/beyin.md) · [github.com/avenoxai/avenoxbeyin](https://github.com/avenoxai/avenoxbeyin)
+### Seçenek B — Görsel Okuma İçin Obsidian Ekle *(Opsiyonel)*
+1. [Obsidian](https://obsidian.md/) uygulamasını indir (ücretsiz).
+2. **"Open folder as vault"** diyerek aynı klasörü seç.
+3. Claude Code arka planda notları düzenlerken, sen Obsidian'dan temiz bir arayüz ve grafik görünümle okuyabilirsin.
 
 ---
 
@@ -41,47 +33,64 @@ Bu yaklaşımın mantığını ("unutmayan yapay zekâ", Obsidian + AI çalışm
 
 | Klasör | Ne İşe Yarar? |
 |---|---|
-| `00-profil/` | Seni tanıtan kısa kart (`ben.md`) ve günlük devir panosu (`son-oturum.md`) |
-| `00-inbox/` | Aklına gelen ham notlar, hızlı fikirler (`DD-MM-YYYY-konu.md`) |
-| `10-projeler/` | Bitiş hedefi olan aktif projeler (her projede `MASTER.md` + `notlar/`) |
-| `20-kisiler-kurumlar/` | Kişi ve kurum notları |
-| `30-wiki/` | Düzenlenmiş kalıcı bilgi, `INDEX.md`, `log.md` |
-| `40-areas/` | Sürekli sorumluluk alanları (sağlık, finans, aile, kariyer) |
-| `50-resources/` | Referanslar, şablonlar, faydalı kaynaklar |
+| `00-profil/` | Seni ve işini tanıtan kısa kart (`ben.md`) + sıcak günlük devir panosu (`son-oturum.md`) |
+| `00-inbox/` | Hızlı notlar, toplantı taslakları, anlık fikirler (`DD-MM-YYYY-konu.md`) |
+| `10-projeler/` | Bitiş hedefi olan aktif projeler (her projede tek kaynak `MASTER.md` + `notlar/`) |
+| `20-kisiler-kurumlar/` | Müşteri, ekip, iş ortağı ve kurum notları |
+| `30-wiki/` | Düzenlenmiş kalıcı bilgi, süreçler, kararlar (`INDEX.md`, `log.md`) |
+| `40-areas/` | Sürekli sorumluluk alanları (operasyon, satış, ürün, finans, ekip) |
+| `50-resources/` | Şablonlar, referanslar, faydalı kaynaklar |
 | `99-arsiv/` | Tamamlanan veya emekli işler |
 
 ---
 
-## Günlük Nasıl Kullanılır? (Skill İsimlerini Ezberlemene Gerek Yok)
+## Günlük Nasıl Kullanılır?
 
-Arka planda 4 hazır skill (`ingest`, `proje-takip`, `bakim`, `arama-yardimci`) ve 2 yerel Python aracı (`scripts/beyin-ara.py`, `scripts/beyin-doktor.py`) bulunur. **Bunları sen elle çalıştırmazsın** — normal Türkçe konuşursun, asistan ilgili aracı kendisi kullanır:
+Arka planda `.claude/skills/` altında **5 hazır skill** ve `scripts/` altında **2 yerel Python aracı** (harici paket gerektirmez, sıfır token harcar) bulunur. İster slash komutuyla ister normal konuşarak kullanabilirsin:
 
-- **Sabah masa başına oturunca:** *"Bugünkü işler neler?"*
-- **Akşam kapatırken:** *"Bugün bitti, şunları yarına yaz: ..."*
-- **Dağınık not biriktiğinde:** *"Inbox'ı işle"*
-- **Tüm projelere bakmak için:** *"Proje durumu ne?"*
-- **Eski bir notu bulmak için:** *"Notlarımda şu konuda ne yazmışım?"*
-- **Karmaşa / kırık link kontrolü için:** *"Sistem sağlık kontrolü yap"*
-
----
-
-## Otomatik Günlük GitHub Yedeği (Her Akşam 21:00)
-
-Notlarının her gün otomatik olarak kendi **Private** GitHub repona yedeklenmesi için 2 kolay yol var:
-
-1. **Windows — Her Akşam 21:00 Otomatik Push *(Önerilen)*:**
-   PowerShell'de şu tek komutu çalıştır *(bilgisayar 21:00'de kapalıysa ilk açılışta otomatik yedekler)*:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File scripts/gunluk-yedek-kur.ps1
-   ```
-   *(Arka planda `scripts/yedekle-github.ps1` çalışır; değişiklik varsa tarihli commit atıp `git push` yapar.)*
-2. **Obsidian İçinden *(Kodsuz — Windows & Mac)*:**
-   Obsidian → **Settings → Community Plugins → Obsidian Git** eklentisini kurup otomatik yedeklemeyi açabilirsin.
-3. **Antigravity'ye Söyle:**
-   Sohbete *"Her akşam 21:00'de GitHub'a otomatik yedeklemeyi kur"* demen yeterli.
+| Ne Yapmak İstiyorsun? | Doğal Konuşma | Slash Komutu |
+|---|---|---|
+| İlk kurulum / işe uyarlama | *"Sistemi benim işime göre kur"* | `/kurulum` |
+| Güne başlarken | *"Bugün nerede kalmıştık? Öncelikler neler?"* | — |
+| Ham notları / toplantıyı işleme | *"Inbox'ı işle"* veya *"Şu toplantı notunu kaydet"* | `/ingest` |
+| Tüm projeleri tek ekranda görme | *"Proje durumu ne? Neler bekliyor?"* | `/proje-takip` |
+| Eski bir notu hızlıca bulma | *"Notlarımda X konusunda ne yazmışım?"* | `/ara` |
+| Kırık link ve gizlilik denetimi | *"Sistem sağlık kontrolü yap"* | `/bakim` |
+| Akşam kapatırken | *"Bugün şunları bitirdim, yarına bunları yaz"* | — |
 
 ---
 
-## Güvenlik Kuralı
-- Kişisel kopyanı GitHub'da mutlaka **Private** tut.
-- Şifre, API key, IBAN, kimlik/pasaport numarası gibi hassas verileri düz metin notlara yazma; `[IBAN]`, `[KIMLIK]` gibi yer tutucular kullan.
+## Otomatik Günlük GitHub Yedeği *(Opsiyonel)*
+
+Notlarının her gün kendi **Private** GitHub repona yedeklenmesi için:
+
+- **macOS / Linux:**
+  ```bash
+  chmod +x scripts/yedekle-github.sh
+  ./scripts/yedekle-github.sh
+  ```
+  Her akşam 21:00'de otomatik çalışması için Claude Code'a *"Bu klasör için her akşam 21:00'de `scripts/yedekle-github.sh` çalıştıracak cron job kur"* demen yeterli.
+- **Windows (PowerShell):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File scripts/gunluk-yedek-kur.ps1
+  ```
+- **Obsidian İçinden *(Kodsuz — Mac & Windows)*:**
+  Obsidian → **Settings → Community Plugins → Obsidian Git** eklentisi ile otomatik yedekleme açabilirsin.
+
+---
+
+## Güvenlik ve Gizlilik Kuralları
+- Kendi kopyanı GitHub'da mutlaka **Private (Özel)** tut.
+- Şifre, API key, IBAN, kart veya kimlik numaralarını düz metin `.md` dosyalarına yazma; `[IBAN]`, `[KIMLIK]` gibi yer tutucular kullan.
+- Ham/hassas belgeler için proje içinde `ham-belgeler/` klasörü kullan (`.gitignore` ile GitHub dışında tutulur).
+- Kişisel/makineye özel Claude Code ayarları için `.gitignore` içindeki `CLAUDE.local.md` dosyasını kullanabilirsin.
+
+---
+
+<details>
+<summary>İlham Kaynakları ve Çoklu Araç Uyumluluğu</summary>
+
+- **İlham:** Bu yaklaşım PARA metodu + Markdown tabanlı "unutmayan yapay zekâ" pratiklerinden uyarlanmıştır ([avenox.io/beyin.md](https://avenox.io/beyin.md) · [github.com/avenoxai/avenoxbeyin](https://github.com/avenoxai/avenoxbeyin)).
+- **Araç Uyumluluğu:** Şablon doğrudan **Claude Code** (`CLAUDE.md` + `.claude/skills/`) için optimize edilmiştir; standart Markdown + Python yapısı sayesinde diğer AI kod asistanlarıyla da çalışır.
+
+</details>

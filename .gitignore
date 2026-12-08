@@ -1,6 +1,13 @@
 # Yerel arama indeksi (otomatik yeniden üretilir)
 .beyin-index/
 
+# Claude Code kişisel/makineye özel yerel talimatlar
+CLAUDE.local.md
+
+# Hassas ham belgeler (PDF, kimlik, sözleşme vb. GitHub'a gitmez)
+ham-belgeler/
+**/ham-belgeler/
+
 # Obsidian kişisel çalışma alanı ve geçici dosyalar
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
